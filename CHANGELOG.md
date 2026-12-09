@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] — 2026-12-09
+
+### Added
+- `BOOST_HOST` environment variable to choose the proxy bind address (default `127.0.0.1`; set `0.0.0.0` to expose it, e.g. inside a container).
+
 ## [0.1.0] — 2026-12-09
 
 First standalone release, extracted from NestGate's Boost proxy.

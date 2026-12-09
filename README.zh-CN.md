@@ -69,7 +69,7 @@ r = client.chat.completions.create(
 print(r.choices[0].message.content)
 ```
 
-用环境变量配置:`BOOST_PORT`、`LMS_URL`、`BOOST_STRATEGIES`、`BOOST_PARALLEL`。`boostplugins --help` 看详情。
+用环境变量配置:`BOOST_HOST`(绑定地址,默认 `127.0.0.1`;容器里设 `0.0.0.0` 对外暴露)、`BOOST_PORT`、`LMS_URL`、`BOOST_STRATEGIES`、`BOOST_PARALLEL`。`boostplugins --help` 看详情。
 
 ### 2)当库(用你自己的模型调某个能力)
 

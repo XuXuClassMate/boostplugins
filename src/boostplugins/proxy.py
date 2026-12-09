@@ -42,6 +42,7 @@ from . import _core as plugins
 
 LMS = os.environ.get("LMS_URL", "http://127.0.0.1:1234").rstrip("/")
 PORT = int(os.environ.get("BOOST_PORT", "1235"))
+HOST = os.environ.get("BOOST_HOST", "127.0.0.1")
 STRATEGIES = [s.strip() for s in os.environ.get("BOOST_STRATEGIES", "auto,math,code,check,cot,sc5,think").split(",") if s.strip()]
 PARALLEL = int(os.environ.get("BOOST_PARALLEL", "4"))
 TIMEOUT = 900
@@ -306,6 +307,7 @@ Usage:
 
 Environment:
   BOOST_PORT         port to listen on          (default 1235)
+  BOOST_HOST         address to bind             (default 127.0.0.1; use 0.0.0.0 in a container)
   LMS_URL            upstream OpenAI server      (default http://127.0.0.1:1234)
   BOOST_STRATEGIES   virtual strategies to list  (default "auto,math,code,check,cot,sc5,think")
   BOOST_PARALLEL     concurrent upstream calls   (default 4)
@@ -324,8 +326,8 @@ def main(argv=None):
         from . import __version__
         print(f"boostplugins {__version__}")
         return 0
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"boostplugins proxy listening on 127.0.0.1:{PORT} -> {LMS} strategies={STRATEGIES}", flush=True)
+    srv = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"boostplugins proxy listening on {HOST}:{PORT} -> {LMS} strategies={STRATEGIES}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

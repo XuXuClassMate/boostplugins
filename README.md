@@ -87,8 +87,8 @@ r = client.chat.completions.create(
 print(r.choices[0].message.content)
 ```
 
-Configure with the environment: `BOOST_PORT`, `LMS_URL`, `BOOST_STRATEGIES`,
-`BOOST_PARALLEL`. Run `boostplugins --help` for details.
+Configure with the environment: `BOOST_HOST` (bind address, default `127.0.0.1`; set `0.0.0.0`
+to expose it, e.g. in a container), `BOOST_PORT`, `LMS_URL`, `BOOST_STRATEGIES`, `BOOST_PARALLEL`. Run `boostplugins --help` for details.
 
 ### 2) As a library (call a capability with your own model)
 
