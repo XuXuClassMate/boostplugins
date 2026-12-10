@@ -12,6 +12,18 @@ Two images are planned:
 
 ## Proxy image
 
+Pull the published multi-arch image (linux/amd64 + linux/arm64):
+
+```bash
+docker pull xuxuclassmate/boostplugins:0.1.1   # or :latest
+docker run --rm -p 1235:1235 \
+  -e LMS_URL=http://host.docker.internal:1234 \
+  --add-host=host.docker.internal:host-gateway \
+  xuxuclassmate/boostplugins:0.1.1
+```
+
+Or build it yourself:
+
 ```bash
 # build
 docker build -t boostplugins:0.1.1 -f docker/Dockerfile .
