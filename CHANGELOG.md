@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `BENCHMARKS.md` — methodology, run-to-run noise (~1–3 pp from eval timeouts), per-failure attribution for `code`, and the levers that did not help (k=8, sc5, `@math_sc`, extended `check`). Docs only; no code or API change.
+
 ## [0.1.1] — 2026-12-09
 
 ### Added

@@ -55,6 +55,9 @@ Honest notes:
 - Self-consistency (`sc5`) and an extended-constraint variant were also tried and did
   **not** net-help this model — they are not enabled by default. We report what we measured.
 
+Full methodology, run-to-run noise, per-failure attribution, and every lever that did
+**not** help are documented in **[BENCHMARKS.md](BENCHMARKS.md)**.
+
 ## Install
 
 ```bash
